@@ -27,7 +27,7 @@ The finished build are in installer Folder, already an exe File, feel free to us
 - Visual Studio 2022 or newer with the **.NET desktop development** workload, or the .NET 8 SDK
 - Inno Setup 6 (only required to compile the installer)
 
-## How to Compile to exe
+## How to Compile, to made the exe file
 - Install VS and INNO
 - Download this repo, extract, open in VS then Run (just to made sure it works)
 - close the VS, exit the app in Tray Icon

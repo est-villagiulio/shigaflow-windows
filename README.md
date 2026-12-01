@@ -41,7 +41,7 @@ The application projects target `net8.0-windows`. A newer installed .NET SDK can
 
 ## Browser integration setup
 
-After installing, use **Connect Shigaflow to Chrome** from the Start Menu, or run `Register-NativeHost.ps1` from the installation folder. Follow the prompts to load the installed `BrowserExtension` folder as an unpacked extension and register its extension ID. Fully restart Chrome or Edge after registration.
+After installing, use **Connect Shigaflow to Chrome** from the Start Menu. Follow the prompts to load the installed `BrowserExtension` folder as an unpacked extension and register its extension ID. Fully restart Chrome or Edge after registration.
 
 Browser file capture is restricted to the extension allowlist in Settings (for example, `zip, pdf, mp4`). Unlisted or unidentified extensions are rejected by the Native Messaging host and are not added to Shigaflow. The extension intercepts supported download-link clicks before the browser's normal download flow where possible. The `downloads.onCreated` listener remains a fallback; for downloads it cannot intercept in advance, the browser may still display its own download prompt. Some sites require browser cookies, authentication, or custom request headers and may not be transferable to Shigaflow.
 

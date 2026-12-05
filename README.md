@@ -1,7 +1,5 @@
-<img width="1328" height="772" alt="image" src="https://github.com/user-attachments/assets/36a3fa0a-529b-4ed1-8f47-541b545e190a" />
-<img width="1907" height="906" alt="{1A59EDDC-01D6-40DC-84E6-DF203C4D91C3}" src="https://github.com/user-attachments/assets/dbf94f7b-6455-4d0c-852a-5ebf41f65acf" />
-<img width="1342" height="852" alt="{46CB80A5-0EFF-4842-AF31-0D4C05B4BF00}" src="https://github.com/user-attachments/assets/96b01801-2271-49d0-9a74-f622067ec29a" />
-<img width="881" height="615" alt="{8DC9F40D-37FF-4864-8E1C-F1BBC0EFB914}" src="https://github.com/user-attachments/assets/7bc7d2ce-2381-468c-ad83-32abba269c04" />
+<img width="1920" height="1435" alt="how to shigaflow" src="https://github.com/user-attachments/assets/12417caa-263e-4025-898e-0a3022a19285" />
+
 
 # Shigaflow — Windows download manager
 
@@ -12,6 +10,8 @@ The finished build are in installer Folder, already an exe File, feel free to us
 - Added download hover button on any video playback
 - Added Audio Capture Pill
 - List multi selection added
+- Automatic ID Copy Paste (but you still need to Open Connect to Shiigaflow to Chrome after adding the extension)
+- Mini Download Window for Files Download Only, Torent doesnt have mini Window
   
 ## Bug Fix
 - Deleted Torent file but the list still in the APP made disk usage spike, Fixed.

@@ -1,0 +1,145 @@
+<Window x:Class="Shigaflow.DownloadProgressWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Download" Width="560" MinWidth="520" SizeToContent="Height"
+        ResizeMode="CanMinimize" WindowStartupLocation="Manual"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <Style x:Key="InfoLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="InfoValue" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+    <StackPanel Margin="20,18,20,18">
+        <TextBlock x:Name="HeadlineText" Text="Downloading" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
+        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+        <TextBlock Text="{Binding Url}" Style="{StaticResource InfoLabel}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Url}"/>
+        <TextBlock x:Name="PathText" Style="{StaticResource InfoLabel}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+
+        <!-- Tabs -->
+        <Grid Margin="0,14,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Button x:Name="StatusTabButton" Content="Download status" Padding="14,6" Margin="0,0,4,0" Click="StatusTab_Click"/>
+            <Button x:Name="OptionTabButton" Grid.Column="1" Content="Option" Padding="14,6" Margin="0" Click="OptionTab_Click"/>
+        </Grid>
+        <Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="0,8,0,0"/>
+
+        <StackPanel x:Name="StatusTab">
+        <!-- One bar while single-connection / rebuilding / complete; one bar per parallel part while downloading. -->
+        <Grid Height="26" Margin="0,16,0,0">
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress, Mode=OneWay}" Height="26"
+                         Background="{DynamicResource TrackBrush}" Foreground="{DynamicResource AccentBrush}" BorderThickness="0"
+                         Visibility="{Binding ShowSingleBar, Converter={StaticResource BoolToVis}}"/>
+            <ItemsControl ItemsSource="{Binding Segments}" Margin="0,0,-2,0"
+                          Visibility="{Binding ShowSegments, Converter={StaticResource BoolToVis}}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress, Mode=OneWay}" Height="26" Margin="0,0,2,0"
+                                     Background="{DynamicResource TrackBrush}" Foreground="{DynamicResource AccentBrush}" BorderThickness="0"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding StatusBarText}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" IsHitTestVisible="False"/>
+        </Grid>
+        <TextBlock Text="{Binding Detail}" Style="{StaticResource InfoLabel}" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Detail}"/>
+
+        <Grid Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="24"/><RowDefinition Height="24"/><RowDefinition Height="24"/><RowDefinition Height="24"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Status" Style="{StaticResource InfoLabel}"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Status}" Style="{StaticResource InfoValue}"/>
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="File size" Style="{StaticResource InfoLabel}"/>
+            <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding TotalSizeText}" Style="{StaticResource InfoValue}"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Downloaded" Style="{StaticResource InfoLabel}"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DownloadedText}" Style="{StaticResource InfoValue}"/>
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="Transfer rate" Style="{StaticResource InfoLabel}"/>
+            <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding Speed}" Style="{StaticResource InfoValue}"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Time left" Style="{StaticResource InfoLabel}"/>
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding EtaText}" Style="{StaticResource InfoValue}"/>
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="Resume support" Style="{StaticResource InfoLabel}"/>
+            <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding Resume}" Style="{StaticResource InfoValue}"/>
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Connections" Style="{StaticResource InfoLabel}"/>
+            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ConnectionsText}" Style="{StaticResource InfoValue}"/>
+            <TextBlock Grid.Row="3" Grid.Column="2" Text="Added" Style="{StaticResource InfoLabel}"/>
+            <TextBlock Grid.Row="3" Grid.Column="3" Text="{Binding AddedDateText}" Style="{StaticResource InfoValue}"/>
+        </Grid>
+
+        <!-- Per-connection details (like IDM's "Show details"). Only shown for multi-connection downloads. -->
+        <StackPanel x:Name="PartsPanel" Margin="0,12,0,0">
+            <TextBlock Text="CONNECTIONS" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,4"/>
+            <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Segments}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="48"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Label}" Style="{StaticResource InfoLabel}"/>
+                                <ProgressBar Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding Progress, Mode=OneWay}" Height="8" VerticalAlignment="Center"
+                                             Background="{DynamicResource TrackBrush}" Foreground="{DynamicResource AccentBrush}" BorderThickness="0"/>
+                                <TextBlock Grid.Column="2" Text="{Binding ProgressText}" Style="{StaticResource InfoValue}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+
+        </StackPanel>
+
+        <StackPanel x:Name="OptionTab" Visibility="Collapsed" Margin="0,16,0,0">
+            <TextBlock Text="SPEED LIMITER" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource MutedBrush}"/>
+            <CheckBox x:Name="LimitCheck" Content="Limit the speed of this download" Margin="0,8,0,0" Checked="Limit_Changed" Unchecked="Limit_Changed"/>
+            <StackPanel x:Name="LimitRow" Orientation="Horizontal" Margin="24,8,0,0" IsEnabled="False">
+                <TextBox x:Name="LimitBox" Width="90" Text="500" VerticalContentAlignment="Center" TextChanged="LimitBox_TextChanged"/>
+                <ComboBox x:Name="LimitUnit" Width="84" Margin="8,0,0,0" SelectedIndex="0" SelectionChanged="LimitUnit_Changed">
+                    <ComboBoxItem Content="KB/s"/>
+                    <ComboBoxItem Content="MB/s"/>
+                </ComboBox>
+            </StackPanel>
+            <TextBlock x:Name="LimitNote" Style="{StaticResource InfoLabel}" Margin="24,6,0,0" TextWrapping="Wrap" Visibility="Collapsed"
+                       Text="Video downloads apply a changed limit the next time they start (Pause, then Resume). The limit is added to the global limit in Settings."/>
+
+            <TextBlock Text="WHEN THE DOWNLOAD IS COMPLETE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource MutedBrush}" Margin="0,18,0,0"/>
+            <CheckBox x:Name="ActionNone" Tag="none" Content="Do nothing" IsChecked="True" Margin="0,8,0,0" Checked="Action_Checked" Unchecked="Action_Unchecked"/>
+            <CheckBox x:Name="ActionOpenFile" Tag="openFile" Content="Open file" Margin="0,8,0,0" Checked="Action_Checked" Unchecked="Action_Unchecked"/>
+            <CheckBox x:Name="ActionOpenFolder" Tag="openFolder" Content="Open folder" Margin="0,8,0,0" Checked="Action_Checked" Unchecked="Action_Unchecked"/>
+            <CheckBox x:Name="ActionCloseWindow" Tag="closeWindow" Content="Close window" Margin="0,8,0,0" Checked="Action_Checked" Unchecked="Action_Unchecked"/>
+            <TextBlock Style="{StaticResource InfoLabel}" Margin="0,10,0,0" TextWrapping="Wrap"
+                       Text="The choice is used as soon as it is checked and works even when this window is hidden."/>
+        </StackPanel>
+
+        <Grid Margin="0,18,0,0">
+            <Button x:Name="DetailsButton" Content="Hide details" HorizontalAlignment="Left" MinWidth="100" Click="Details_Click"/>
+            <StackPanel x:Name="ActivePanel" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="PauseButton" Content="Pause" MinWidth="90" Click="Pause_Click"/>
+                <Button x:Name="CancelButton" Content="Cancel" MinWidth="90" Click="Cancel_Click"/>
+                <Button Content="Hide" MinWidth="90" Margin="0" Click="Close_Click"/>
+            </StackPanel>
+            <StackPanel x:Name="DonePanel" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="Collapsed">
+                <Button Content="Open" MinWidth="90" Click="Open_Click"
+                        Background="{DynamicResource AccentBrush}" Foreground="{DynamicResource AccentTextBrush}" BorderBrush="{DynamicResource AccentBrush}"/>
+                <Button Content="Open folder" MinWidth="100" Click="OpenFolder_Click"/>
+                <Button Content="Close" MinWidth="90" Margin="0" Click="Close_Click"/>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</Window>

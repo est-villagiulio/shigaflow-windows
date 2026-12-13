@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "Shigaflow Browser Integration",
+  "version": "1.8.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoyeXM7S9jxjlzbXFg4r2ATbaHIwm+krRIsu7RoRc13kSjBbB6yGrr3cJIFyJ/iFeirZWjVpah2q0XqBYw8fzGkj2C0Cb5Oroi2kjH0Nh5yzxbTWyH9Yl50hTdNN1rqzf4DmSsHCWNmhe3pPNVu1qWoVz2y4wHPbaHmGJoojbhpU3pqL9HIWB6wlE88VQMwjmAQx2dm8rfqHJCY4luTvmoVdn/pInUEqFT0utsWQLJPw+alcDk6HhCrRwhxkce/Q8Jdo7uyHrOWAFMuGgEYPLL8T57jp65i+0rnwM2+Sq5TOadHNUByzp3EKkzmh/X4TLfMaLm63PG9z1gJTSVy0WUQIDAQAB",
+  "description": "Send downloads and videos to Shigaflow: intercepts download links (including authenticated Google Drive downloads) and adds a Download button on videos.",
+  "permissions": [
+    "downloads",
+    "cookies",
+    "nativeMessaging",
+    "notifications",
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "action": {
+    "default_title": "Shigaflow integration"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "capture_links.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "video_button.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "audio_hook.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "audio_button.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

@@ -40,7 +40,7 @@ doesnt need to say, you could upload the zip into any AI Agent you use to modify
 The application projects target `net8.0-windows`. A newer installed .NET SDK can build this target; the .NET 8 runtime does not need to be installed on the destination PC because the release publish is self-contained.
 
 ## Browser integration setup
-After installing, Add Extention to the Browser (any chromium based) use **Connect Shigaflow to Chrome** from the Start Menu. now you doesnt need to Copy-Paste the ID, you just need to open **Connect Shigaflow to Chrome** then restart any opened browser.
+After installing, Add Extention to the Browser (any chromium based).
 
 ## Troubleshooting
 

@@ -12,6 +12,7 @@ The finished build are in installer Folder, already an exe File, feel free to us
 - List multi selection added
 - Automatic ID Copy Paste, just add extension, relaunch browser, you good to go
 - Mini Download Window for Files Download Only, Torent doesnt have mini Window
+- Properly scaled to lower resulution display
 - updated Mini Window Button behaviour
   
 ## Bug Fix

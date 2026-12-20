@@ -7,7 +7,7 @@ This ZIP contains the complete Visual Studio source for Shigaflow, including the
 The finished build are in installer Folder, already an exe File, feel free to use that, after installed, in setting, there How-to Tab, Follow it to add Browser Extension.
 
 ## Update
-- 05/11/26 Started 
+- 20/10/26 Started 
 - 06/11/26 File Download Added
 - 07/11/26 Setting Panel Added
 - 11/11/26 Torent Download Added

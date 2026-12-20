@@ -16,7 +16,7 @@ The finished build are in installer Folder, already an exe File, feel free to us
 - Updated Mini Window Button behaviour
 - closed mini window while download hide it on try icon
 - Now it need double click to open the detail window at the bottom, it annoy me whenever i want to scroll down, the bottom panel in the way
-- Double click also open the mini window if doenload still on progress, none if the download already complete
+- Double click also open the mini window if download still on progress, none if the download already complete
 - Auto hide Hover button on any video playback
   
 ## Bug Fix

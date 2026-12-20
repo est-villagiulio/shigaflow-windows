@@ -7,23 +7,31 @@ This ZIP contains the complete Visual Studio source for Shigaflow, including the
 The finished build are in installer Folder, already an exe File, feel free to use that, after installed, in setting, there How-to Tab, Follow it to add Browser Extension.
 
 ## Update
-- Added download hover button on any video playback
-- Added Audio Capture Pill
-- List multi selection added
-- Automatic ID Copy Paste, just add extension, relaunch browser, you good to go
-- Mini Download Window for Files Download Only, Torent doesnt have mini Window
-- Properly scaled to lower resolution display
-- Updated Mini Window Button behaviour
-- closed mini window while download hide it on try icon
-- Now it need double click to open the detail window at the bottom, it annoy me whenever i want to scroll down, the bottom panel in the way
-- Double click also open the mini window if download still on progress, none if the download already complete
-- Auto hide Hover button on any video playback
+- 05/11/26 Started 
+- 06/11/26 File Download Added
+- 07/11/26 Setting Panel Added
+- 11/11/26 Torent Download Added
+- 13/11/26 Dark Theme Added
+- 16/11/26 Social Media Downlaoder Added (paste a link) added (Removed)
+- 17/11/26 Sidebar Added, Bottom Panel Added
+- 22/11/26 Added download hover button on any video playback
+- 27/11/26 List multi selection added
+- 29/11/26 Added Audio Capture Pill
+- 03/12/26 Mini Download Window for Files Download Only, Torent doesnt have mini Window
+- 06/12/26 Automatic ID Copy Paste, just add extension, relaunch browser, you good to go
+- 12/12/26 Properly scaled to lower resolution display
+- 13/12/26 Updated Mini Window Button behaviour
+- 13/12/26 closed mini window while download hide it on try icon
+- 20/12/26 Now it need double click to open the detail window at the bottom, it annoy me whenever i want to scroll down, the bottom panel in the way
+- 20/12/26 Double click also open the mini window if download still on progress, none if the download already complete
+- 20/12/26 Auto hide Hover button on any video playback
   
 ## Bug Fix
-- Deleted Torent file but the list still in the APP made disk usage spike, Fixed.
-- Stuck at 'Downloading - 100%' when downloading Large File : it doesnt broken, it just Rebuilding Stage, like IDM.
+- 13/11/26 Deleted Torent file but the list still in the APP made disk usage spike, Fixed.
+- 17/11/26 Stuck at 'Downloading - 100%' when downloading Large File : it doesnt broken, it just Rebuilding Stage, like IDM.
   Updated status to 'Rebuilding' with Loading Bar
-- when downloading lot of thing at once, all opened mini window freeze, fixed
+- 08/12/26 Auto Start with windows sometime doesnt work, fixed
+- 11/12/26 when downloading lot of thing at once, all opened mini window freeze, fixed
 
 
 ## Requirements

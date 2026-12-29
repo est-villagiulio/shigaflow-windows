@@ -4,7 +4,8 @@
 # Shigaflow — Windows download manager
 
 This ZIP contains the complete Visual Studio source for Shigaflow, including the WPF application, Chrome/Edge browser extension, Native Messaging host, and Inno Setup 6 installer definition.
-The finished build are in installer Folder, already an exe File, feel free to use that, after installed, in setting, there How-to Tab, Follow it to add Browser Extension.
+The finished build are in installer Folder, already an exe File, feel free to use that, after installed, in setting, there How-to Tab, Follow it to add Browser Extension. [DM me if you found any bug](https://www.facebook.com/akiyoshi.shiga)
+
 
 ## Update
 - 05/11/26 Started 
@@ -33,7 +34,7 @@ The finished build are in installer Folder, already an exe File, feel free to us
   Updated status to 'Rebuilding' with Loading Bar
 - 08/12/26 Auto Start with windows sometime doesnt work, fixed
 - 11/12/26 when downloading lot of thing at once, all opened mini window freeze, fixed
-- 30/12/26 when adding file extion in setting, file with that extension got skipped, fixed
+- 30/12/26 when adding file extension in setting, file with that extension got skipped, fixed
 
 
 ## Requirements

@@ -13,7 +13,7 @@ The finished build are in installer Folder, already an exe File, feel free to us
 - 07/11/26 Setting Panel Added
 - 11/11/26 Torent Download Added
 - 13/11/26 Dark Theme Added
-- 16/11/26 Social Media Downlaoder Added (paste a link) added (Removed)
+- 16/11/26 Social Media Downloader Added (paste a link) added (Removed)
 - 17/11/26 Sidebar Added, Bottom Panel Added
 - 22/11/26 Added download hover button on any video playback
 - 27/11/26 List multi selection added

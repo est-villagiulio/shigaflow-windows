@@ -52,7 +52,7 @@ The finished build are in installer Folder, already an exe File, feel free to us
 
 ## How to Install
 - Just open the exe file and install like usually how you install windows application
-- in broser, any chromium based browser, open extension -> Turn on Developer Mode, then click Load Unpacked
+- in browser, any chromium based browser, open extension -> Turn on Developer Mode, then click Load Unpacked
 - Head to wherever you install this aplication, choose Shigaflow\BrowserExtension Folder, then click Select Folder
 - Relaunch broser, you good to go
 

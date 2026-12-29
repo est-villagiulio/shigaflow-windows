@@ -9,7 +9,6 @@ The finished build are in installer Folder, already an exe File, feel free to us
 
 ## Update
 - 05/11/26 Started 
-- 20/10/26 Started 
 - 06/11/26 File Download Added
 - 07/11/26 Setting Panel Added
 - 11/11/26 Torent Download Added

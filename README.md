@@ -60,9 +60,6 @@ doesnt need to say, you could upload the zip into any AI Agent you use to modify
 
 The application projects target `net8.0-windows`. A newer installed .NET SDK can build this target; the .NET 8 runtime does not need to be installed on the destination PC because the release publish is self-contained.
 
-## Browser integration setup
-After installing, Add Extention to the Browser (any chromium based).
-
 ## Troubleshooting
 
 - If Visual Studio cannot find the target framework, install a .NET 8 SDK (or a newer SDK that supports `net8.0-windows`) and the .NET desktop development workload.
